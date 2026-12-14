@@ -149,8 +149,7 @@ html.scrub .skip-film{display:block}
 html.scrub .film{display:block}
 html.scrub .hero{display:none}
 .film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#efe6d8 center/cover no-repeat}
-.film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateZ(0);transition:opacity .9s var(--ease-soft)}
-.film-stage.video-ready video{opacity:1}
+.film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:translateZ(0)}
 .film-shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(22,36,31,.88) 0%,rgba(22,36,31,.7) 36%,rgba(22,36,31,0) 70%)}
 .band{position:absolute;top:0;bottom:0;left:max(32px,calc((100vw - 1160px) / 2));width:min(620px,50vw);display:flex;flex-direction:column;justify-content:center;isolation:isolate;opacity:0}
 .band.light{color:var(--ink);text-shadow:0 1px 2px rgba(245,241,233,.9),0 4px 26px rgba(245,241,233,.85)}
@@ -180,9 +179,10 @@ html.scrub .hero{display:none}
 @media (max-height:560px){.film-cue{display:none}}
 /* phones and portrait tablets: the same shot cropped on the hair, text stacked at the bottom over a dusk from below */
 @media (max-width:760px),(orientation:portrait) and (max-width:1024px){
-  .film-stage{height:100svh;background-position:62% 50%}
-  .film-stage video{object-position:62% 50%}
-  .film-shade{background:linear-gradient(0deg,rgba(22,36,31,.92) 0%,rgba(22,36,31,.78) 42%,rgba(22,36,31,0) 78%)}
+  .film-stage{height:100svh}
+  /* the shot sits in the top of the screen, so far less of it is cropped away; it melts into the page below */
+  .film-stage video{height:60svh;bottom:auto;object-position:62% 50%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+  .film-shade{background:linear-gradient(0deg,rgba(22,36,31,.97) 0%,rgba(22,36,31,.92) 44%,rgba(22,36,31,0) 82%)}
   .band{left:0;right:0;width:auto;justify-content:flex-end;padding:0 max(22px,calc((100vw - 640px) / 2)) 104px}
   .band.light::before{left:0;width:100%;background:linear-gradient(0deg,rgba(245,241,233,.82) 0%,rgba(245,241,233,.55) 38%,rgba(245,241,233,0) 72%)}
   .band-big{font-size:clamp(3.4rem,15vw,6.4rem)}
@@ -191,6 +191,7 @@ html.scrub .hero{display:none}
   .film-note{left:max(22px,calc((100vw - 640px) / 2))}
   .band.light{padding-bottom:150px}
 }
+@media (max-width:760px){.film{height:480vh}}
 @media (max-width:760px) and (max-height:700px){.band .hero-meta{display:none}.band.dark .lede{margin:12px 0 18px;font-size:.98rem}}
 
 /* marquee of real tones */
@@ -813,18 +814,20 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
   new IntersectionObserver(es => { onStage = es[0].isIntersecting; if (onStage && scrubOn) onFilmScroll(); }).observe(film);
   const initFilm = () => {
     if (inited) return; inited = true;
-    stage.style.backgroundImage = "url('assets/img/hero-poster.webp')";
+    // phones get a lighter cut of the same shot, cropped on the hair and keyed every 4 frames so seeks land fast
+    const small = matchMedia('(max-width: 760px)').matches, poster = small ? 'assets/img/hero-poster-m.webp' : 'assets/img/hero-poster.webp';
+    video.poster = poster;
     // the poster wins the bandwidth race; the whole video comes as a Blob so seeking works on any host
     let go = false;
     const start = () => { if (go) return; go = true;
-      fetch('assets/video/hero-scrub.mp4', { priority: 'low' }).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(blob => {
+      fetch(small ? 'assets/video/hero-scrub-m.mp4' : 'assets/video/hero-scrub.mp4', { priority: 'low' }).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(blob => {
         video.addEventListener('loadeddata', () => { stage.classList.add('video-ready'); busy = false;
           // iOS paints seeked frames only once the video has played; muted inline play is allowed
           video.play().then(() => video.pause(), () => {}).finally(() => { busy = false; seek(shown * video.duration); }); }, { once: true });
         video.src = URL.createObjectURL(blob);
       }).catch(() => {}); // the poster carries the film if the video never arrives
     };
-    const img = new Image(); img.onload = img.onerror = start; img.src = 'assets/img/hero-poster.webp'; setTimeout(start, 4000);
+    const img = new Image(); img.onload = img.onerror = start; img.src = poster; setTimeout(start, 4000);
     // the first line assembles on load, then hands over to the scroll
     const t0 = performance.now(); loadK = 0;
     const ramp = now => { const x = Math.min(1, (now - t0) / 1400); loadK = 1 - Math.pow(1 - x, 3); paint(shown); if (x < 1) requestAnimationFrame(ramp); };
