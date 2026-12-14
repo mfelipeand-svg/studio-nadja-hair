@@ -18,7 +18,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%2329443a'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='32' font-style='italic' fill='%23e2c6a0' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E">
-<link rel="preload" as="image" href="assets/img/hero-loiro-salao-700.webp" imagesrcset="assets/img/hero-loiro-salao-700.webp 700w, assets/img/hero-loiro-salao-1100.webp 1100w" imagesizes="(max-width: 760px) 92vw, 46vw" fetchpriority="high">
+<link rel="preload" as="image" media="(max-width: 1024px), (orientation: portrait), (prefers-reduced-motion: reduce)" href="assets/img/hero-loiro-salao-700.webp" imagesrcset="assets/img/hero-loiro-salao-700.webp 700w, assets/img/hero-loiro-salao-1100.webp 1100w" imagesizes="(max-width: 760px) 92vw, 46vw" fetchpriority="high">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Playfair+Display:ital,wght@0,500;1,400;1,500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
@@ -30,7 +30,7 @@
   "name": "Studio Nadja Hair",
   "url": "https://studio-nadja-hair.vercel.app/",
   "image": "https://studio-nadja-hair.vercel.app/assets/img/og.jpg",
-  "telephone": "+55 71 9233-2990",
+  "telephone": "+55 71 99233-2990",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "Avenida Manoel Dias da Silva, 486",
@@ -74,9 +74,13 @@ a{color:inherit;text-decoration:none}
 img{display:block;max-width:100%;height:auto}
 h1,h2,h3{font-family:var(--serif);font-weight:500;margin:0;letter-spacing:-.02em}
 p{margin:0}
+p,li,summary,blockquote{text-wrap:pretty}
+h1,h2,h3{text-wrap:balance}
 :focus-visible{outline:2px solid var(--clay-text);outline-offset:3px}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--green);color:var(--on-green);padding:10px 16px;transition:top .2s}
 .skip:focus{top:12px}
+.skip-film{display:none}
+html.scrub .skip-film{display:block}
 .container{width:min(1160px,calc(100% - 48px));margin-inline:auto}
 .eyebrow{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--clay-text)}
 .lede{max-width:56ch;color:var(--muted);font-size:1.02rem}
@@ -85,6 +89,7 @@ p{margin:0}
 .btn.light{background:transparent;border-color:rgba(31,48,42,.4);color:var(--ink)}
 .btn.light:hover{background:var(--green);border-color:var(--green);color:#fff}
 .btn svg{width:18px;height:18px;fill:currentColor;flex:none}
+.cta-note{margin-top:14px;font-size:.8rem;color:var(--muted)}
 @media (pointer:coarse){.btn{min-height:48px}}
 
 /* header */
@@ -145,6 +150,7 @@ html.scrub .hero{display:none}
 .film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#efe6d8 center/cover no-repeat}
 .film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateZ(0);transition:opacity .9s var(--ease-soft)}
 .film-stage.video-ready video{opacity:1}
+.film-real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;filter:brightness(.9)}
 .film-shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(22,36,31,.88) 0%,rgba(22,36,31,.7) 36%,rgba(22,36,31,0) 70%)}
 .band{position:absolute;top:0;bottom:0;left:max(32px,calc((100vw - 1160px) / 2));width:min(620px,50vw);display:flex;flex-direction:column;justify-content:center;isolation:isolate;opacity:0}
 .band.light{color:var(--ink);text-shadow:0 1px 2px rgba(245,241,233,.9),0 4px 26px rgba(245,241,233,.85)}
@@ -166,6 +172,7 @@ html.scrub .hero{display:none}
 .band.dark .btn.light{background:transparent;border-color:rgba(245,241,233,.6);color:var(--on-green)}
 .band.dark .btn.light:hover{background:var(--paper);color:var(--green)}
 .band.dark .hero-meta{color:rgba(245,241,233,.84)}
+.band.dark .cta-note{color:rgba(245,241,233,.86)}
 .film-cue{position:absolute;left:50%;bottom:30px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);transition:opacity .6s var(--ease-soft)}
 .film-cue::after{content:"";width:1px;height:46px;background:linear-gradient(var(--gold),transparent);transform-origin:top;animation:cue 2.6s var(--ease) infinite;animation-delay:-.6s}
 @keyframes cue{0%{transform:scaleY(0)}55%{transform:scaleY(1);opacity:1}100%{transform:scaleY(1);opacity:0}}
@@ -204,11 +211,11 @@ html.scrub .hero{display:none}
 .service-card::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--clay);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--ease)}
 .service-card:hover{transform:translateY(-8px);box-shadow:0 22px 44px rgba(31,48,42,.1);border-color:rgba(189,130,112,.4)}
 .service-card:hover::after{transform:scaleX(1)}
-.service-number{font:italic 500 2.6rem/1 var(--serif);color:var(--gold)}
+.service-number{font:italic 500 2.6rem/1 var(--serif);color:#9a7548}
 .service-card h3{font-size:1.6rem;margin:22px 0 10px}
 .service-card p{color:var(--muted);font-size:.9rem}
 .extra{display:grid;grid-template-columns:240px 1fr auto;gap:32px;align-items:center;margin-top:16px;padding:16px 32px 16px 16px;background:var(--card);border:1px solid rgba(41,68,58,.1)}
-.extra img{width:240px;height:150px;object-fit:cover}
+.extra img{width:240px;height:150px;object-fit:cover;object-position:60% 70%}
 .extra h3{font-size:1.5rem;margin:6px 0 6px}
 .extra p{color:var(--muted);font-size:.92rem}
 
@@ -224,9 +231,11 @@ html.scrub .hero{display:none}
 .tone-btn[aria-pressed="true"] .sw{transform:scale(1.18)}
 .tone-btn[aria-pressed="true"] .arrow{opacity:1;transform:none}
 .tone-stage{position:sticky;top:108px}
-.tone-figure{position:relative;margin:0;aspect-ratio:4/5;max-height:72vh;overflow:hidden;background:var(--paper-2);box-shadow:0 26px 60px rgba(31,48,42,.14)}
+.tone-figure{position:relative;margin:0;aspect-ratio:4/5;max-height:max(360px,calc(100vh - 340px));overflow:hidden;background:var(--paper-2);box-shadow:0 26px 60px rgba(31,48,42,.14)}
 .tone-figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s var(--ease-soft)}
 .tone-figure img.active{opacity:1}
+/* this photo ends in a blank strip at the bottom: anchor it to the top */
+.tone-figure img[src*="castanho"]{object-position:50% 0}
 .tone-figure .tag{position:absolute;left:18px;top:18px;z-index:2;padding:7px 12px;background:rgba(31,48,42,.8);color:var(--on-green);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
 .tone-info{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-top:22px}
 .tone-info h3{font-size:1.9rem}
@@ -258,11 +267,11 @@ html.scrub .hero{display:none}
 
 /* quote */
 .quote-band{padding:96px 0;background:var(--green-2);color:var(--on-green);text-align:center;overflow:hidden}
-.quote-band .eyebrow{color:var(--on-green-soft)}
+.quote-band .eyebrow{color:#e8d4b4}
 .quote-band blockquote{max-width:20ch;margin:20px auto 34px;font:400 clamp(2rem,4.4vw,3.6rem)/1.2 var(--serif)}
 .quote-band blockquote em{color:var(--on-green-soft)}
 .quote-band .btn{background:var(--paper);border-color:var(--paper);color:var(--green)}
-.quote-band .btn:hover{background:transparent;color:#fff;border-color:#fff}
+.quote-band .btn:hover{background:var(--on-green-soft);border-color:var(--on-green-soft);color:var(--green)}
 
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
@@ -271,7 +280,7 @@ html.scrub .hero{display:none}
 .contact-icon{flex:none;width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);color:var(--clay-text)}
 .contact-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .contact-item strong{display:block;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase}
-.contact-item span,.contact-item a{display:block;margin-top:4px;color:var(--muted)}
+.contact-item div>span,.contact-item a{display:block;margin-top:4px;color:var(--muted)}
 .contact-item a:hover{color:var(--clay-text)}
 .map-frame{display:block;width:100%;height:380px;border:0;filter:grayscale(.8) sepia(.14)}
 .map-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:.74rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
@@ -280,7 +289,11 @@ html.scrub .hero{display:none}
 .footer{padding:30px 0 34px;border-top:1px solid var(--line);color:var(--muted);font-size:.78rem}
 .footer-inner{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .footer strong{color:var(--green)}
-.whatsapp-float{position:fixed;z-index:40;right:22px;bottom:22px;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;box-shadow:0 10px 26px rgba(31,48,42,.28);transition:transform .35s var(--ease),background .35s}
+.whatsapp-float{position:fixed;z-index:40;right:22px;bottom:22px;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--green);color:#fff;box-shadow:0 0 0 2px var(--paper),0 10px 26px rgba(31,48,42,.28);transition:transform .35s var(--ease),background .35s}
+/* the clay ring sits on the paper ring, so it reads over paper and green alike */
+.whatsapp-float:focus-visible{outline-offset:2px}
+.steps :focus-visible,.quote-band :focus-visible,.band.dark :focus-visible{outline-color:var(--on-green-soft)}
+html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
 .whatsapp-float:hover{transform:translateY(-4px);background:var(--green-2)}
 .whatsapp-float svg{width:28px;height:28px;fill:currentColor}
 
@@ -307,8 +320,9 @@ html.scrub .hero{display:none}
   .container{width:calc(100% - 36px)}
   .header-inner{height:68px}
   .menu-toggle{display:block}
-  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 22px;background:rgba(245,241,233,.98);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease-soft),transform .3s var(--ease),visibility 0s .3s}
-  .site-header.open .nav{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  .nav{position:absolute;top:100%;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 18px 22px;background:var(--paper);border-bottom:1px solid var(--line);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .3s var(--ease-soft),transform .3s var(--ease),visibility 0s .3s}
+  .site-header.open{background:var(--paper)}
+  .site-header.open .nav{opacity:1;visibility:visible;transform:none;transition-delay:0s;box-shadow:0 18px 30px rgba(31,48,42,.14)}
   .nav a{font-size:.85rem;padding:15px 0;border-bottom:1px solid var(--line)}
   .nav a::after{display:none}
   .nav .header-cta{margin-top:16px;min-height:50px;font-size:.74rem!important;border:0}
@@ -321,7 +335,7 @@ html.scrub .hero{display:none}
   .hero-meta{margin-top:24px;font-size:.72rem}
   .hero-photo{width:92%;margin-inline:auto}
   .hero-photo .frame{aspect-ratio:4/4.4}
-  .hero-stamp{right:-14px;top:18px;width:86px;height:86px;font-size:.7rem;border-width:4px}
+  .hero-stamp{display:none}
   .signed{left:-14px;bottom:24px;padding:8px 14px 8px 8px}.signed img{width:42px;height:42px}
   .marquee span{font-size:1.1rem;padding:16px 10px;gap:20px}
   .section{padding:76px 0}
@@ -333,8 +347,8 @@ html.scrub .hero{display:none}
   .service-grid{grid-template-columns:1fr}
   .service-card{padding:24px 22px}
   .service-card h3{margin-top:14px}
-  .extra{grid-template-columns:1fr;padding:0 0 20px;gap:14px}.extra img{width:100%;height:200px}.extra>div,.extra .btn{margin-inline:20px}
-  .tone-list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-18px;padding:2px 18px 10px;scrollbar-width:none}
+  .extra{grid-template-columns:1fr;padding:0 0 20px;gap:14px}.extra img{width:100%;height:180px}.extra>div,.extra .btn{margin-inline:20px}
+  .tone-list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;margin-inline:-18px;padding:2px 18px 10px;scrollbar-width:none}
   .tone-list::-webkit-scrollbar{display:none}
   .tone-list li{flex:none;scroll-snap-align:start}
   .tone-btn{grid-template-columns:22px auto;gap:10px;min-height:46px;padding:10px 16px;border:1px solid var(--line);font-size:1rem;white-space:nowrap}
@@ -368,6 +382,7 @@ html.scrub .hero{display:none}
 </head>
 <body>
 <a class="skip" href="#main">Pular para o conteúdo</a>
+<a class="skip skip-film" href="#sobre">Pular o vídeo</a>
 
 <header class="site-header">
   <div class="container header-inner">
@@ -381,7 +396,7 @@ html.scrub .hero{display:none}
       <a href="#tons">Resultados</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="#contato">Contato</a>
-      <a class="btn header-cta" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Studio%20Nadja%20Hair%20e%20gostaria%20de%20agendar." target="_blank" rel="noopener noreferrer">Agendar horário</a>
+      <a class="btn header-cta" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20do%20Studio%20Nadja%20Hair%20e%20gostaria%20de%20agendar." target="_blank" rel="noopener noreferrer">Agendar horário<span class="sr-only"> (abre o WhatsApp)</span></a>
     </nav>
     <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </div>
@@ -402,7 +417,7 @@ html.scrub .hero{display:none}
       <div class="band light" data-a="0" data-b=".3" aria-hidden="true">
         <p class="band-big" data-split="drift">Seu cabelo.</p>
       </div>
-      <div class="band dark" data-a=".36" data-b=".64" aria-hidden="true">
+      <div class="band dark" data-a=".31" data-b=".64" aria-hidden="true">
         <p class="band-big it" data-split="weave">Sua melhor versão.</p>
         <p class="band-sub rise" style="--th:.45">Mechas e colorimetria em Amaralina</p>
       </div>
@@ -410,9 +425,10 @@ html.scrub .hero{display:none}
         <p class="band-title rise" style="--th:0">Luz natural,<em>do seu jeito.</em></p>
         <p class="lede rise" style="--th:.14">Mechas com cara de luz natural, cor escolhida para o seu tom de pele e cuidado para o fio sair forte, sem amarelado e sem elástico.</p>
         <div class="hero-actions rise" style="--th:.28">
-          <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Studio%20Nadja%20Hair." target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
+          <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Studio%20Nadja%20Hair." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Agendar avaliação<span class="sr-only"> (abre o WhatsApp)</span></a>
           <a class="btn light" href="#tons">Ver resultados</a>
         </div>
+        <p class="cta-note rise" style="--th:.34">Avaliação gratuita pelo WhatsApp · atendimento de terça a sábado</p>
         <div class="hero-meta rise" style="--th:.4"><span>Hora marcada</span><span>Terça a sábado</span><span>Salvador, Bahia</span></div>
       </div>
       <div class="film-cue" aria-hidden="true">Role devagar</div>
@@ -427,9 +443,10 @@ html.scrub .hero{display:none}
         <h1>Seu cabelo.<em>Sua melhor versão.</em></h1>
         <p class="lede">Mechas com cara de luz natural, cor escolhida para o seu tom de pele e cuidado para o fio sair forte, sem amarelado e sem elástico.</p>
         <div class="hero-actions">
-          <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Studio%20Nadja%20Hair." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Agendar avaliação</a>
+          <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20gostaria%20de%20agendar%20uma%20avalia%C3%A7%C3%A3o%20no%20Studio%20Nadja%20Hair." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Agendar avaliação<span class="sr-only"> (abre o WhatsApp)</span></a>
           <a class="btn light" href="#tons">Ver resultados</a>
         </div>
+        <p class="cta-note">Avaliação gratuita pelo WhatsApp · atendimento de terça a sábado</p>
         <div class="hero-meta"><span>Hora marcada</span><span>Terça a sábado</span><span>Salvador, Bahia</span></div>
       </div>
       <div class="hero-photo reveal">
@@ -470,7 +487,7 @@ html.scrub .hero{display:none}
           <li>Tom escolhido junto com você, sem surpresa no espelho</li>
           <li>Orientação de cuidados para a cor durar em casa</li>
         </ul>
-        <a class="btn light" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20Nadja!%20Quero%20conhecer%20os%20servi%C3%A7os%20do%20studio." target="_blank" rel="noopener noreferrer">Converse com a Nadja</a>
+        <a class="btn light" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20Nadja!%20Quero%20conhecer%20os%20servi%C3%A7os%20do%20studio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Converse com a Nadja<span class="sr-only"> (abre o WhatsApp)</span></a>
       </div>
     </div>
   </section>
@@ -479,7 +496,7 @@ html.scrub .hero{display:none}
     <div class="container">
       <div class="section-heading reveal">
         <span class="eyebrow">Especialidades</span>
-        <h2>Seu cabelo em <em>boas mãos.</em></h2>
+        <h2>O que a Nadja faz <em>de melhor.</em></h2>
         <p class="lede">Cada serviço começa com avaliação, porque cabelo bonito é cabelo saudável.</p>
       </div>
       <div class="service-grid stagger">
@@ -491,7 +508,7 @@ html.scrub .hero{display:none}
       <div class="extra reveal">
         <img src="assets/img/unhas.webp" width="720" height="560" alt="Unhas feitas no studio com esmalte rosado" loading="lazy">
         <div><span class="eyebrow">Também no studio</span><h3>Unhas</h3><p>Manicure e esmaltação para você sair do salão completa.</p></div>
-        <a class="btn light" href="https://wa.me/557192332990?text=Ol%C3%A1!%20Quero%20agendar%20unhas%20no%20Studio%20Nadja%20Hair." target="_blank" rel="noopener noreferrer">Agendar unhas</a>
+        <a class="btn light" href="https://wa.me/557192332990?text=Ol%C3%A1!%20Quero%20agendar%20unhas%20no%20Studio%20Nadja%20Hair." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Agendar unhas<span class="sr-only"> (abre o WhatsApp)</span></a>
       </div>
     </div>
   </section>
@@ -525,7 +542,7 @@ html.scrub .hero{display:none}
         </figure>
         <div class="tone-info" aria-live="polite">
           <div><h3 id="tone-name">Loiro perolado</h3><p id="tone-text">Loiro claro e frio, com reflexo de pérola. Para quem quer luminosidade sem puxar para o amarelo.</p></div>
-          <a class="btn" id="tone-cta" href="https://wa.me/557192332990?text=Ol%C3%A1!%20Vi%20o%20Loiro%20perolado%20no%20site%20e%20quero%20saber%20se%20combina%20comigo." target="_blank" rel="noopener noreferrer">Quero esse tom</a>
+          <a class="btn" id="tone-cta" href="https://wa.me/557192332990?text=Ol%C3%A1!%20Vi%20o%20Loiro%20perolado%20no%20site%20e%20quero%20saber%20se%20combina%20comigo." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Quero esse tom<span class="sr-only"> (abre o WhatsApp)</span></a>
         </div>
       </div>
     </div>
@@ -558,17 +575,17 @@ html.scrub .hero{display:none}
         <details><summary>Tenho medo de o cabelo quebrar ou ficar elástico.</summary><p>Antes de clarear, a Nadja avalia o seu fio. Se ele não estiver pronto para a química, ela indica primeiro o tratamento.</p></details>
         <details><summary>Quanto tempo leva um atendimento de mechas?</summary><p>Depende do comprimento e da técnica escolhida. O tempo estimado é combinado com você no agendamento.</p></details>
         <details><summary>De quanto em quanto tempo preciso retocar?</summary><p>Com a raiz esfumada, o crescimento fica suave e o retoque pode esperar mais. A Nadja indica o intervalo certo para o seu cabelo.</p></details>
-        <details><summary>Qual é o valor?</summary><p>O valor depende do comprimento, do volume e da técnica. Mande uma foto pelo WhatsApp e receba um orçamento.</p></details>
+        <details><summary>Qual é o valor?</summary><p>A avaliação é gratuita. O valor depende do comprimento, do volume e da técnica. Mande uma foto pelo WhatsApp e receba um orçamento.</p></details>
         <details><summary>Posso fazer progressiva e mechas?</summary><p>Em muitos casos, sim, com avaliação e um intervalo entre os dois. Fale com a Nadja antes para planejar a ordem certa.</p></details>
       </div>
     </div>
   </section>
 
-  <section class="quote-band">
+  <section class="quote-band" aria-label="Seu momento de cuidado">
     <div class="container reveal">
       <span class="eyebrow">Seu momento de cuidado</span>
       <blockquote>“A beleza não precisa seguir padrões. Ela precisa <em>combinar com você.</em>”</blockquote>
-      <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20quero%20reservar%20meu%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Reserve seu horário</a>
+      <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20quero%20reservar%20meu%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Reserve seu horário<span class="sr-only"> (abre o WhatsApp)</span></a>
     </div>
   </section>
 
@@ -583,11 +600,12 @@ html.scrub .hero{display:none}
           <div class="contact-item"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><strong>Atendimento</strong><span>Terça a sábado, das 9h às 18h<br>Domingo e segunda, fechado</span></div></div>
           <div class="contact-item"><span class="contact-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17.5 6.5h.01"/></svg></span><div><strong>Instagram</strong><a href="https://www.instagram.com/studionadjahair/" target="_blank" rel="noopener noreferrer">@studionadjahair</a></div></div>
         </div>
-        <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Agendar pelo WhatsApp</a>
+        <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20vim%20pelo%20site%20e%20gostaria%20de%20agendar." target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 .8A15.1 15.1 0 0 0 3.1 23.7L1 31l7.5-2A15.2 15.2 0 1 0 16 .8zm0 27.5a12.3 12.3 0 0 1-6.3-1.7l-.5-.3-4.4 1.2L6 23.2l-.3-.5A12.4 12.4 0 1 1 16 28.3zm6.8-9.3c-.4-.2-2.2-1.1-2.5-1.2-.3-.1-.6-.2-.8.2-.2.4-1 1.2-1.2 1.5-.2.2-.4.3-.8.1a10.1 10.1 0 0 1-3-1.9 11.2 11.2 0 0 1-2.1-2.6c-.2-.4 0-.6.2-.8l.6-.7c.2-.2.2-.4.4-.6.1-.3 0-.5 0-.7l-1.1-2.7c-.3-.7-.6-.6-.8-.6h-.7c-.3 0-.7.1-1 .5s-1.3 1.3-1.3 3.1 1.3 3.5 1.5 3.8c.2.2 2.6 4 6.3 5.5 3.8 1.5 3.8 1 4.5 1 .7-.1 2.2-.9 2.5-1.8.3-.9.3-1.6.2-1.8-.1-.2-.3-.3-.7-.5z"/></svg>Agendar pelo WhatsApp<span class="sr-only"> (abre o WhatsApp)</span></a>
+        <p class="cta-note">Avaliação gratuita pelo WhatsApp · atendimento de terça a sábado</p>
       </div>
       <div class="reveal">
-        <iframe class="map-frame" title="Mapa do Studio Nadja Hair em Amaralina, Salvador" loading="lazy" src="https://www.google.com/maps?q=Avenida%20Manoel%20Dias%20da%20Silva%2C%20486%2C%20Amaralina%2C%20Salvador%2C%20BA&amp;output=embed" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Avenida+Manoel+Dias+da+Silva+486+Amaralina+Salvador+BA" target="_blank" rel="noopener noreferrer">Ver rota no Google Maps</a>
+        <iframe class="map-frame" title="Mapa do Studio Nadja Hair em Amaralina, Salvador" loading="lazy" src="https://www.google.com/maps?q=Studio%20de%20Beleza%20Nadja%20Jesus%2C%20Av.%20Manoel%20Dias%20da%20Silva%2C%20486%2C%20Salvador%2C%20BA&amp;output=embed" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=Studio%20de%20Beleza%20Nadja%20Jesus%2C%20Av.%20Manoel%20Dias%20da%20Silva%2C%20486%2C%20Salvador%2C%20BA" target="_blank" rel="noopener noreferrer">Ver rota no Google Maps</a>
       </div>
     </div>
   </section>
@@ -690,7 +708,10 @@ html.scrub .hero{display:none}
   warm.observe($('#tons'));
 
   // the film: scroll drives one continuous shot (desktop only; the gate list lives in <head>)
-  const film = $('.film'), stage = $('.film-stage'), video = $('.film video'), shade = $('.film-shade');
+  const film = $('.film'), stage = $('.film-stage'), video = $('.film video'), shade = $('.film-shade'), note = $('.film-note');
+  // built here, not in the HTML, so phones and reduced motion never fetch it (and no src-less <img> sits in the page)
+  const real = Object.assign(document.createElement('img'), { className: 'film-real', alt: '', decoding: 'async' });
+  real.setAttribute('aria-hidden', 'true');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const smooth = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
   // split headline letters once, with seeded offsets so every load looks the same
@@ -707,9 +728,13 @@ html.scrub .hero{display:none}
   const bands = $$('.band').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, op: -1, k: -1, vis: null }));
   // as the camera reaches the hair, the frame dusks into the brand green and stays there
   const shadeA = bands.find(b => b.el.classList.contains('dark')).a;
-  let loadK = 1, cueGone = null, shadeOp = -1;
+  let loadK = 1, cueGone = null, shadeOp = -1, realOp = -1, realNote = null;
   const paint = p => { const sh = smooth(p, shadeA - .03, shadeA + .02);
     if (Math.abs(sh - shadeOp) > .004 || (sh !== shadeOp && (sh === 0 || sh === 1))) { shadeOp = sh; shade.style.opacity = sh.toFixed(3); }
+    // the film lands on a real photo from the studio, under the same green dusk
+    const ro = smooth(p, .84, .94);
+    if (Math.abs(ro - realOp) > .004 || (ro !== realOp && (ro === 0 || ro === 1))) { realOp = ro; real.style.opacity = ro.toFixed(3);
+      const r = ro > .5; if (r !== realNote) { realNote = r; note.textContent = r ? 'Trabalho real do studio' : 'Vídeo ilustrativo'; } }
     bands.forEach((b, n) => {
     const first = n === 0, last = n === bands.length - 1, f = Math.min(.035, (b.b - b.a) / 3);
     const op = (first ? 1 : smooth(p, b.a, b.a + f)) * (last ? 1 : 1 - smooth(p, b.b - f, b.b));
@@ -741,6 +766,7 @@ html.scrub .hero{display:none}
   const initFilm = () => {
     if (inited) return; inited = true;
     stage.style.backgroundImage = "url('assets/img/hero-poster.webp')";
+    real.src = 'assets/img/film-real-1600.webp'; shade.before(real);
     // the poster wins the bandwidth race; the whole video comes as a Blob so seeking works on any host
     let go = false;
     const start = () => { if (go) return; go = true;
@@ -761,7 +787,7 @@ html.scrub .hero{display:none}
     document.documentElement.classList.toggle('scrub', on);
     if (on && !scrubOn) {
       scrubOn = true; initFilm(); addEventListener('scroll', onFilmScroll, { passive: true });
-      bands.forEach(b => { b.op = -1; b.k = -1; b.vis = null; }); shadeOp = -1;
+      bands.forEach(b => { b.op = -1; b.k = -1; b.vis = null; }); shadeOp = realOp = -1;
       target = shown = progress(); paint(shown); onFilmScroll();
     } else if (!on && scrubOn) {
       scrubOn = false; removeEventListener('scroll', onFilmScroll);
