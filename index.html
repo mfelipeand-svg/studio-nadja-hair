@@ -257,21 +257,13 @@ html.scrub .hero{display:none}
 .faq-list details[open] summary::after{transform:translateY(2px) rotate(225deg)}
 .faq-list details p{padding:0 40px 24px 0;color:var(--muted)}
 
-/* expanding photos: a real result opens from a window to the full screen as the section pins */
-.expand{position:relative;background:var(--paper)}
-.expand-stage{position:relative;height:100vh;min-height:560px;overflow:hidden}
-.expand-frame{position:absolute;inset:0;overflow:hidden;transform:scale(var(--gs,1));box-shadow:0 30px 70px rgba(31,48,42,.22)}
-.expand-frame img{width:100%;height:100%;object-fit:cover;transform:scale(var(--gi,1))}
-.expand-frame::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--c,1);background:linear-gradient(0deg,rgba(22,36,31,.94) 0%,rgba(22,36,31,.76) 38%,rgba(22,36,31,.32) 62%,rgba(22,36,31,0) 80%)}
-.expand-tag{position:absolute;left:max(24px,calc((100vw - 1160px) / 2));top:104px;padding:7px 12px;background:rgba(31,48,42,.86);color:var(--on-green);font-size:.72rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:var(--c,1)}
-.expand-copy{position:absolute;left:0;right:0;bottom:11vh;color:var(--on-green);text-shadow:0 2px 18px rgba(14,24,20,.55);opacity:var(--c,1);transform:translateY(calc((1 - var(--c,1)) * 28px))}
-.expand-title,.expand-copy blockquote{max-width:18ch;margin:0;font:500 clamp(2.6rem,5.4vw,4.8rem)/1.05 var(--serif);letter-spacing:-.03em}
-.expand-copy blockquote{max-width:22ch;font-weight:400;font-size:clamp(2.2rem,4.4vw,3.8rem);line-height:1.22}
-.expand-title em,.expand-copy blockquote em{font-style:italic;font-weight:400;color:var(--on-green-soft)}
-.expand-copy .btn{margin-top:30px;text-shadow:none;background:var(--paper);border-color:var(--paper);color:var(--green)}
-.expand-copy .btn:hover{background:var(--on-green-soft);border-color:var(--on-green-soft)}
-html.expand-on .expand{height:230vh}
-html.expand-on .expand-stage{position:sticky;top:0}
+/* quote */
+.quote-band{padding:96px 0;background:var(--green-2);color:var(--on-green);text-align:center;overflow:hidden}
+.quote-band .eyebrow{color:var(--on-green-soft)}
+.quote-band blockquote{max-width:20ch;margin:20px auto 34px;font:400 clamp(2rem,4.4vw,3.6rem)/1.2 var(--serif)}
+.quote-band blockquote em{color:var(--on-green-soft)}
+.quote-band .btn{background:var(--paper);border-color:var(--paper);color:var(--green)}
+.quote-band .btn:hover{background:transparent;color:#fff;border-color:#fff}
 
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
@@ -361,8 +353,7 @@ html.expand-on .expand-stage{position:sticky;top:0}
   .step-grid h3{margin:12px 0 6px}
   .step-grid p{grid-column:2}
   .faq-list details p{padding-right:0}
-  .expand-copy{bottom:9vh}
-  .expand-tag{top:84px}
+  .quote-band{padding:70px 0}
   .map-frame{height:300px}
   .footer{padding-bottom:100px}
   .whatsapp-float{right:16px;bottom:16px;width:56px;height:56px}
@@ -486,14 +477,6 @@ html.expand-on .expand-stage{position:sticky;top:0}
     </div>
   </section>
 
-  <section class="expand" aria-label="Trabalho do studio: loiro em ondas">
-    <div class="expand-stage">
-      <div class="expand-frame"><img src="assets/img/expand-loiro-1600.webp" srcset="assets/img/expand-loiro-800.webp 800w, assets/img/expand-loiro-1600.webp 1600w" sizes="100vw" width="1600" height="2134" alt="Loiro em ondas com mechas claras, finalizado no Studio Nadja Hair" loading="lazy" style="object-position:50% 40%"></div>
-      <span class="expand-tag">Trabalho do studio</span>
-      <div class="container expand-copy"><p class="expand-title">Cor que parece <em>luz natural.</em></p></div>
-    </div>
-  </section>
-
   <section class="section services" id="especialidades">
     <div class="container">
       <div class="section-heading reveal">
@@ -550,14 +533,6 @@ html.expand-on .expand-stage{position:sticky;top:0}
     </div>
   </section>
 
-  <section class="expand" aria-label="Trabalho do studio: cachos com iluminado mel">
-    <div class="expand-stage">
-      <div class="expand-frame"><img src="assets/img/expand-cachos-960.webp" width="960" height="1280" alt="Cachos com iluminado em marrom mel, vistos de costas" loading="lazy" style="object-position:50% 40%"></div>
-      <span class="expand-tag">Trabalho do studio</span>
-      <div class="container expand-copy"><p class="expand-title">Cada cacho, <em>com brilho de mel.</em></p></div>
-    </div>
-  </section>
-
   <section class="section steps" id="como-funciona">
     <div class="container">
       <div class="section-heading reveal">
@@ -591,12 +566,11 @@ html.expand-on .expand-stage{position:sticky;top:0}
     </div>
   </section>
 
-  <section class="expand" aria-label="Seu momento de cuidado">
-    <div class="expand-stage">
-      <div class="expand-frame"><img src="assets/img/expand-salao-1600.webp" srcset="assets/img/expand-salao-800.webp 800w, assets/img/expand-salao-1600.webp 1600w" sizes="100vw" width="1600" height="2134" alt="Cliente de costas no salão com mechas iluminadas em ondas" loading="lazy" style="object-position:50% 50%"></div>
-      <span class="expand-tag">Trabalho do studio</span>
-      <div class="container expand-copy"><blockquote>“A beleza não precisa seguir padrões. Ela precisa <em>combinar com você.</em>”</blockquote>
-        <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20quero%20reservar%20meu%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Reserve seu horário</a></div>
+  <section class="quote-band">
+    <div class="container reveal">
+      <span class="eyebrow">Seu momento de cuidado</span>
+      <blockquote>“A beleza não precisa seguir padrões. Ela precisa <em>combinar com você.</em>”</blockquote>
+      <a class="btn" href="https://wa.me/557192332990?text=Ol%C3%A1%2C%20quero%20reservar%20meu%20hor%C3%A1rio." target="_blank" rel="noopener noreferrer">Reserve seu horário</a>
     </div>
   </section>
 
@@ -798,33 +772,6 @@ html.expand-on .expand-stage{position:sticky;top:0}
   };
   MQLS.forEach(m => m.addEventListener('change', applyHeroMode));
   applyHeroMode();
-
-  // expanding photos: each section pins and its real photo grows from a window to the full screen
-  const expands = $$('.expand').map(el => ({ el, g: -1, c: -1, near: false }));
-  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  let exOn = false, exTick = false;
-  const drawExpands = () => {
-    exTick = false;
-    expands.forEach(x => {
-      if (!x.near) return;
-      const e = clamp(-x.el.getBoundingClientRect().top / ((x.el.offsetHeight - innerHeight) || 1), 0, 1);
-      const g = ease(clamp(e / .6, 0, 1)), c = clamp((e - .55) / .2, 0, 1);
-      if (Math.abs(g - x.g) > .002 || (g !== x.g && (g === 0 || g === 1))) { x.g = g; x.el.style.setProperty('--gs', (.42 + .58 * g).toFixed(4)); x.el.style.setProperty('--gi', (1.22 - .22 * g).toFixed(4)); }
-      if (Math.abs(c - x.c) > .008 || (c !== x.c && (c === 0 || c === 1))) { x.c = c; x.el.style.setProperty('--c', c.toFixed(3)); }
-    });
-  };
-  const onExScroll = () => { if (exOn && !exTick) { exTick = true; requestAnimationFrame(drawExpands); } };
-  const exIO = new IntersectionObserver(es => { es.forEach(en => { expands.find(x => x.el === en.target).near = en.isIntersecting; }); onExScroll(); }, { rootMargin: '300px 0px' });
-  expands.forEach(x => exIO.observe(x.el));
-  const setExpand = () => {
-    const on = !reduce.matches;
-    if (on === exOn) return;
-    exOn = on; document.documentElement.classList.toggle('expand-on', on);
-    if (on) { expands.forEach(x => { x.g = x.c = -1; }); addEventListener('scroll', onExScroll, { passive: true }); addEventListener('resize', onExScroll); onExScroll(); }
-    else { removeEventListener('scroll', onExScroll); expands.forEach(x => ['--gs', '--gi', '--c'].forEach(v => x.el.style.removeProperty(v))); }
-  };
-  reduce.addEventListener('change', setExpand);
-  setExpand();
 })();
 </script>
 </body>
