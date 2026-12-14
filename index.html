@@ -151,7 +151,6 @@ html.scrub .hero{display:none}
 .film-stage{position:sticky;top:0;height:100vh;overflow:hidden;background:#efe6d8 center/cover no-repeat}
 .film-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:translateZ(0);transition:opacity .9s var(--ease-soft)}
 .film-stage.video-ready video{opacity:1}
-.film-real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;opacity:0;filter:brightness(.9)}
 .film-shade{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(22,36,31,.88) 0%,rgba(22,36,31,.7) 36%,rgba(22,36,31,0) 70%)}
 .band{position:absolute;top:0;bottom:0;left:max(32px,calc((100vw - 1160px) / 2));width:min(620px,50vw);display:flex;flex-direction:column;justify-content:center;isolation:isolate;opacity:0}
 .band.light{color:var(--ink);text-shadow:0 1px 2px rgba(245,241,233,.9),0 4px 26px rgba(245,241,233,.85)}
@@ -285,7 +284,12 @@ html.scrub .hero{display:none}
 /* quote */
 .reviews{padding-bottom:48px}
 .reviews .section-heading{margin-bottom:40px}
-.review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px 40px;margin:0;padding:0;list-style:none}
+.reviews-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 64px;align-items:start}
+.reviews-photo{margin:0}
+.reviews-photo img{width:100%;aspect-ratio:4/5;max-height:620px;object-fit:cover;object-position:50% 35%;box-shadow:0 26px 60px rgba(31,48,42,.14)}
+.reviews-photo figcaption{margin-top:12px;font-size:.82rem;color:var(--muted)}
+@media (max-width:760px){.reviews-grid{grid-template-columns:1fr}.reviews-photo img{max-height:420px}}
+.review-list{display:grid;grid-template-columns:1fr;gap:28px 40px;margin:0;padding:0;list-style:none}
 .review-list li{border-top:1px solid var(--line);padding-top:24px}
 .review-list blockquote{margin:0 0 18px;font:400 clamp(1.2rem,1.7vw,1.38rem)/1.45 var(--serif);color:var(--ink);text-wrap:pretty}
 .review-list cite{font:500 .86rem/1.4 var(--sans);font-style:normal;color:var(--clay-text);letter-spacing:.02em}
@@ -597,11 +601,19 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
         <span class="eyebrow">Depoimentos</span>
         <h2 id="depoimentos-title">Quem já passou pela cadeira <em>conta.</em></h2>
       </div>
+      <div class="reviews-grid">
+      <figure class="reviews-photo reveal">
+        <img src="assets/img/hero-loiro-salao-700.webp" srcset="assets/img/hero-loiro-salao-700.webp 700w, assets/img/hero-loiro-salao-1100.webp 1100w" sizes="(max-width: 760px) 92vw, 40vw" width="1100" height="1467" alt="Loiro iluminado com ondas, feito no studio" loading="lazy">
+        <figcaption>Trabalho real do studio</figcaption>
+      </figure>
+      <div>
       <ul class="review-list stagger">
         <li><blockquote>“Uma profissional de mão cheia! Minha filha tem cabelos cacheados e o cabelo dela está simplesmente lindo!”</blockquote><cite>Beka P.</cite></li>
         <li><blockquote>“Sempre tão atenciosa e cuidadosa em cada detalhe, e isso faz toda diferença.”</blockquote><cite>Márcia M.</cite></li>
         <li><blockquote>“Sempre tratando os clientes com todo carinho e cuidado.”</blockquote><cite>Ananda R.</cite></li>
       </ul>
+      </div>
+      </div>
       <p class="reviews-source">Comentários deixados no Instagram do studio, <a href="https://www.instagram.com/studionadjahair/" target="_blank" rel="noopener noreferrer">@studionadjahair</a>.</p>
     </div>
   </section>
@@ -752,9 +764,6 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
 
   // the film: scroll drives one continuous shot on every screen (the gate list lives in <head>)
   const film = $('.film'), stage = $('.film-stage'), video = $('.film video'), shade = $('.film-shade'), note = $('.film-note');
-  // built here, not in the HTML, so reduced motion and short landscape phones never fetch it (and no src-less <img> sits in the page)
-  const real = Object.assign(document.createElement('img'), { className: 'film-real', alt: '', decoding: 'async' });
-  real.setAttribute('aria-hidden', 'true');
   const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
   const smooth = (p, e0, e1) => { const t = clamp((p - e0) / (e1 - e0), 0, 1); return t * t * (3 - 2 * t); };
   // split headline letters once, with seeded offsets so every load looks the same
@@ -771,13 +780,9 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
   const bands = $$('.band').map(el => ({ el, a: +el.dataset.a, b: +el.dataset.b, op: -1, k: -1, vis: null }));
   // as the camera reaches the hair, the frame dusks into the brand green and stays there
   const shadeA = bands.find(b => b.el.classList.contains('dark')).a;
-  let loadK = 1, cueGone = null, shadeOp = -1, realOp = -1, realNote = null;
+  let loadK = 1, cueGone = null, shadeOp = -1;
   const paint = p => { const sh = smooth(p, shadeA - .03, shadeA + .02);
     if (Math.abs(sh - shadeOp) > .004 || (sh !== shadeOp && (sh === 0 || sh === 1))) { shadeOp = sh; shade.style.opacity = sh.toFixed(3); }
-    // the film lands on a real photo from the studio, under the same green dusk
-    const ro = smooth(p, .84, .94);
-    if (Math.abs(ro - realOp) > .004 || (ro !== realOp && (ro === 0 || ro === 1))) { realOp = ro; real.style.opacity = ro.toFixed(3);
-      const r = ro > .5; if (r !== realNote) { realNote = r; note.textContent = r ? 'Trabalho real do studio' : 'Vídeo ilustrativo'; } }
     bands.forEach((b, n) => {
     const first = n === 0, last = n === bands.length - 1, f = Math.min(.035, (b.b - b.a) / 3);
     const op = (first ? 1 : smooth(p, b.a, b.a + f)) * (last ? 1 : 1 - smooth(p, b.b - f, b.b));
@@ -809,7 +814,6 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
   const initFilm = () => {
     if (inited) return; inited = true;
     stage.style.backgroundImage = "url('assets/img/hero-poster.webp')";
-    real.src = 'assets/img/film-real-1600.webp'; shade.before(real);
     // the poster wins the bandwidth race; the whole video comes as a Blob so seeking works on any host
     let go = false;
     const start = () => { if (go) return; go = true;
@@ -832,7 +836,7 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
     document.documentElement.classList.toggle('scrub', on);
     if (on && !scrubOn) {
       scrubOn = true; initFilm(); addEventListener('scroll', onFilmScroll, { passive: true });
-      bands.forEach(b => { b.op = -1; b.k = -1; b.vis = null; }); shadeOp = realOp = -1;
+      bands.forEach(b => { b.op = -1; b.k = -1; b.vis = null; }); shadeOp = -1;
       target = shown = progress(); paint(shown); onFilmScroll();
     } else if (!on && scrubOn) {
       scrubOn = false; removeEventListener('scroll', onFilmScroll);
