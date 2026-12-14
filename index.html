@@ -191,6 +191,7 @@ html.scrub .hero{display:none}
 .section{padding:112px 0;position:relative}
 .section-heading{max-width:640px;margin-bottom:48px}
 .section-heading h2,.about-copy h2,.faq h2,.contact h2{font-size:clamp(2.5rem,4.8vw,4.1rem);line-height:1.08;margin:14px 0 18px}
+.faq h2{font-size:clamp(2.5rem,3.8vw,3.4rem)}
 .section-heading h2 em,.about-copy h2 em{font-style:italic;font-weight:400;color:var(--clay-display)}
 
 /* about */
@@ -242,6 +243,7 @@ html.scrub .hero{display:none}
 .tone-info h3{font-size:1.9rem}
 .tone-info p{color:var(--muted);max-width:42ch;margin-top:6px;min-height:3.4em}
 .tone-info .btn{flex:none}
+@media (min-width:761px) and (max-width:1340px){.tone-info{padding-right:64px}}
 
 /* steps, on green */
 .steps{background:var(--green);color:var(--on-green)}
@@ -267,6 +269,7 @@ html.scrub .hero{display:none}
 .faq-list details p{padding:0 40px 24px 0;color:var(--muted)}
 
 /* quote */
+.reviews{padding-bottom:48px}
 .reviews .section-heading{margin-bottom:40px}
 .review-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:28px 40px;margin:0;padding:0;list-style:none}
 .review-list li{border-top:1px solid var(--line);padding-top:24px}
@@ -289,6 +292,7 @@ html.scrub .hero{display:none}
 .contact-icon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .contact-item strong{display:block;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase}
 .contact-item div>span,.contact-item a{display:block;margin-top:4px;color:var(--muted)}
+.contact-item a{display:inline-flex;align-items:center;min-height:44px;margin-top:0}
 .contact-item a:hover{color:var(--clay-text)}
 .map-frame{display:block;width:100%;height:380px;border:0;filter:grayscale(.8) sepia(.14)}
 .map-link{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-size:.74rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--green)}
@@ -364,7 +368,7 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
   .tone-btn .arrow{display:none}
   .tone-btn[aria-pressed="true"]{padding-left:16px;border-color:var(--green);background:var(--card)}
   .tone-stage{position:static}
-  .tone-figure{max-height:none}
+  .tone-figure{max-height:none;aspect-ratio:auto;height:clamp(240px,calc(100svh - 430px),440px)}
   .tone-info{flex-direction:column;align-items:stretch}
   .tone-info p{min-height:0}
   .step-grid{grid-template-columns:1fr;gap:34px}
@@ -574,6 +578,7 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
   <section class="section reviews" id="depoimentos" aria-labelledby="depoimentos-title">
     <div class="container">
       <div class="section-heading reveal">
+        <span class="eyebrow">Depoimentos</span>
         <h2 id="depoimentos-title">Quem já passou pela cadeira <em>conta.</em></h2>
       </div>
       <ul class="review-list stagger">
@@ -590,7 +595,7 @@ html.scrub .site-header:not(.scrolled):not(.open) .brand-sub{color:var(--ink)}
       <div class="reveal">
         <span class="eyebrow">Dúvidas</span>
         <h2>Antes de marcar, a gente responde.</h2>
-        <p class="lede">Ficou alguma pergunta? Chame no WhatsApp, a resposta é rápida.</p>
+        <p class="lede">Ficou alguma pergunta? Chame no WhatsApp.</p>
       </div>
       <div class="faq-list reveal">
         <details><summary>Meu loiro vai ficar amarelado?</summary><p>A tonalização certa e os cuidados em casa evitam o amarelado. No dia do atendimento você sai sabendo o que usar para manter o tom.</p></details>
